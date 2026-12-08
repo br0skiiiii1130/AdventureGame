@@ -17,6 +17,15 @@ This file records every deviation from, or fix to, the lesson specifications (Le
 - `Program.Main` adds a new lit room, **Cloakroom**, connected to **Entrance WEST**, and attaches `new Door("Wooden Door")` (no key) to that exit with the existing `Room.AttachDoor`. No new classes, and no existing room, item, or connection was moved or renamed.
 - New console test `GrueCommandTests.WoodenDoor_UnlockedClosedDoorOpensWithoutKeyAndCanBeTraversed`: the door is closed and blocks movement, `OPEN WOODEN DOOR` opens it without a key, a repeated OPEN reports "already open", and the player walks WEST and back.
 
-**Why WEST, not NORTH.** The guide suggests Entrance NORTH as an example. But Lesson 10's manual table and the demo script use `GO NORTH` from Entrance as the GDD 9.1 invalid-movement demonstration ("There is no exit NORTH from Entrance."). Using WEST keeps that scenario and every existing test unchanged. The new test also re-asserts the NORTH failure.
+**Why WEST, not NORTH.** The guide suggests Entrance NORTH as an example. But Lesson 10's manual verification table uses `GO NORTH` from Entrance as the GDD 9.1 invalid-movement demonstration ("There is no exit NORTH from Entrance."). Using WEST keeps that scenario and every existing test unchanged. The new test also re-asserts the NORTH failure.
 
 **Visible side effect.** Entrance's room display now lists `WEST: Cloakroom` and `WEST door: Wooden Door (closed|open)`. No existing test asserted Entrance's WEST exit.
+
+## Known limitation (not changed): two GDD 9.2 demo items vs. the lesson map
+
+The lesson dungeon's only dark room (Archive) is a dead end with a single exit. So two GDD 9.2 checklist items can't be reproduced literally in the shipped game:
+
+1. *Traverse an available exit other than the actual entry route in unlit darkness.* The rule is implemented (only `GO <ReturnDirection>` is safe), but the Archive has no second exit.
+2. *TAKE/USE a dropped, switched-off Lamp in unlit darkness.* Getting a switched-off Lamp onto the Archive floor requires a DROP in darkness, which is itself fatal.
+
+Both rules are implemented and covered by the Grue-precedence code and tests. Adding a second dark exit would mean another map change beyond the lessons and the authorized door gap fix, so I left it out.
