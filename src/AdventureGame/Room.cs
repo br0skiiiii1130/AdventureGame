@@ -266,4 +266,9 @@ public class Room
 			default: throw new ArgumentException($"Use {NORTH}, {SOUTH}, {EAST}, or {WEST}.", nameof(direction));
 		}
 	}
+
+	public bool RemoveGoblin(Goblin goblin)
+	{
+		return _goblins.Remove(goblin);
+	}
 }
