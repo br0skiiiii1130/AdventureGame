@@ -17,6 +17,11 @@ public class Program
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
 
+		// GDD AGB-FR-014 / 9.1 gap fix: an initially unlocked, closed door off the winning route.
+		Room cloakroom = new Room("Cloakroom", "A narrow cloakroom with empty iron hooks along the walls.");
+		entrance.Connect(WEST, cloakroom);
+		entrance.AttachDoor(WEST, new Door("Wooden Door"));
+
 		Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
 		gallery.Connect(EAST, storage);
 

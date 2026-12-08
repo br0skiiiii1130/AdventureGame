@@ -457,4 +457,25 @@ public class GrueCommandTests
 		Assert.DoesNotContain("A Grue devours you.", malformed);
 		Assert.Contains("You leave the dungeon.", malformed);
 	}
+
+	[Fact]
+	public void WoodenDoor_UnlockedClosedDoorOpensWithoutKeyAndCanBeTraversed()
+	{
+		string output = Play("GO WEST", "OPEN WOODEN DOOR", "OPEN WOODEN DOOR", "GO WEST", "GO EAST", "GO NORTH", "QUIT");
+
+		int blocked = output.IndexOf("The Wooden Door is closed. You cannot pass.", StringComparison.Ordinal);
+		int opened = output.IndexOf("You open the Wooden Door.", StringComparison.Ordinal);
+		int again = output.IndexOf("The Wooden Door is already open.", StringComparison.Ordinal);
+		int entered = output.IndexOf("You move WEST to Cloakroom.", StringComparison.Ordinal);
+		int returned = output.IndexOf("You move EAST to Entrance.", StringComparison.Ordinal);
+
+		Assert.Contains("  WEST door: Wooden Door (closed)", output);
+		Assert.True(blocked >= 0);
+		Assert.True(opened > blocked);
+		Assert.True(again > opened);
+		Assert.True(entered > again);
+		Assert.True(returned > entered);
+		Assert.Contains("There is no exit NORTH from Entrance.", output);
+		Assert.Contains("You leave the dungeon.", output);
+	}
 }
