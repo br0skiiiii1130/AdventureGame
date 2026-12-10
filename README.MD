@@ -18,7 +18,7 @@ dotnet test
 dotnet run --project src/AdventureGame
 ```
 
-`dotnet build` should report 0 errors, and `dotnet test` should report 99 passing tests.
+`dotnet build` should report 0 errors, and `dotnet test` should report 106 passing tests.
 
 ## Commands
 

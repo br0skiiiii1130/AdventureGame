@@ -24,6 +24,16 @@ public class GoCommand : ICommand
 		if (moved)
 		{
 			Program.ShowRoom(player);
+
+			if (Program.HasLight(player))
+			{
+				string? firstVisitText = player.CurrentRoom.ConsumeFirstVisitText();
+
+				if (firstVisitText is not null)
+				{
+					Console.WriteLine(firstVisitText);
+				}
+			}
 		}
 		else if (!fatalEncounter)
 		{

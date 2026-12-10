@@ -32,6 +32,9 @@ public class Program
 		Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
 		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
 		workshop.Connect(EAST, innerHall);
+		innerHall.SetFirstVisitText("Sunlight spills through a hole in the roof. Above the chest, a silver spider hangs by " +
+			"a single thread. The light flares off it and you squeeze your eyes shut. When you open them, the spider is " +
+			"gone, and only the chest remains. You can't shake the feeling that you've seen something you weren't supposed to.");
 
 		Item chestKey = new Item("Chest Key", "A small brass key with a carved handle.");
 		Item treasure = new Item("Treasure", "An ornate golden relic worth the journey.");

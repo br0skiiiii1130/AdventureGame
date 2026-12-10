@@ -303,4 +303,25 @@ public class Room
 
 		return null;
 	}
+
+	private string? _firstVisitText;
+
+	public bool HasFirstVisitText => _firstVisitText is not null;
+
+	public void SetFirstVisitText(string text)
+	{
+		if (string.IsNullOrWhiteSpace(text))
+		{
+			throw new ArgumentException("First-visit text cannot be blank.", nameof(text));
+		}
+
+		_firstVisitText = text;
+	}
+
+	public string? ConsumeFirstVisitText()
+	{
+		string? text = _firstVisitText;
+		_firstVisitText = null;
+		return text;
+	}
 }

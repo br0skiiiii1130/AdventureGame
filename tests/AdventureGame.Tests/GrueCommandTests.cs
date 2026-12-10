@@ -478,4 +478,23 @@ public class GrueCommandTests
 		Assert.Contains("There is no exit NORTH from Entrance.", output);
 		Assert.Contains("You leave the dungeon.", output);
 	}
+
+	[Fact]
+	public void InnerHall_SpiderMomentAppearsOnlyOnFirstEntry()
+	{
+		string output = Play(
+			"GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH", "TAKE IRON KEY",
+			"GO SOUTH", "OPEN IRON DOOR", "GO EAST", "TAKE WEAPON",
+			"INTERACT LEVER", "GO NORTH", "USE WEAPON ON GOBLIN", "GO EAST",
+			"LOOK", "GO WEST", "GO EAST", "QUIT");
+
+		const string spider = "a silver spider hangs by a single thread";
+		int entered = output.IndexOf("You move EAST to Inner Hall.", StringComparison.Ordinal);
+		int first = output.IndexOf(spider, StringComparison.Ordinal);
+
+		Assert.True(entered >= 0);
+		Assert.True(first > entered);
+		Assert.Equal(first, output.LastIndexOf(spider, StringComparison.Ordinal));
+		Assert.Contains("You leave the dungeon.", output);
+	}
 }
