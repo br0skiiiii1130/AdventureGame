@@ -29,3 +29,11 @@ The lesson dungeon's only dark room (Archive) is a dead end with a single exit. 
 2. *TAKE/USE a dropped, switched-off Lamp in unlit darkness.* Getting a switched-off Lamp onto the Archive floor requires a DROP in darkness, which is itself fatal.
 
 Both rules are implemented and covered by the Grue-precedence code and tests. Adding a second dark exit would mean another map change beyond the lessons and the authorized door gap fix, so I left it out.
+
+## Narrative text changes (after the lessons, by request)
+
+- **Defeat lines.** Both terminal defeat messages now end with an added sentence: `And just like her, you fall to Samsara.`
+  - Grue (`Program.Main`): `A Grue devours you. You have been defeated. And just like her, you fall to Samsara.`
+  - Goblin (`Goblin.cs`): `The Goblin attacks again. You have been defeated. And just like her, you fall to Samsara.`
+  - The original lesson text is kept unchanged at the start of each line, so every existing test assertion still holds without edits. Defeat behavior is unchanged.
+- **Gallery description.** The original sentence `A long gallery lined with faded banners.` is kept, followed by a short passage describing two portraits (a princess and a general). This text only appears in the room display (entering the Gallery or LOOK). No test reads the real game's Gallery text; the tests that quote the original sentence build their own test dungeon.

@@ -41,7 +41,7 @@ public class Goblin
 
 		fatalEncounter = outcome == PlayerHealth.Defeated;
 		message = fatalEncounter
-			? $"The {Name} attacks again. You have been defeated."
+			? $"The {Name} attacks again. You have been defeated. And just like her, you fall to Samsara."
 			: $"The {Name} blocks your path and strikes you. You are Wounded.";
 		return true;
 	}

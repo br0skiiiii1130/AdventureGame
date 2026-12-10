@@ -11,7 +11,11 @@ public class Program
 	public static void Main()
 	{
 		Room entrance = new Room("Entrance", "A dry stone chamber with daylight spilling through the doorway.");
-		Room gallery = new Room("Gallery", "A long gallery lined with faded banners.");
+		Room gallery = new Room("Gallery", "A long gallery lined with faded banners. " +
+			"Two portraits hang side by side. One is ornate: a princess with brown hair streaked with gold, " +
+			"adorned in beautiful golden jewelry. The other is rugged: a stoic general in armor, her silver hair " +
+			"streaked with blue, her eyes black. Both feel strangely familiar, but you need to stay focused, " +
+			"so you leave them be.");
 		Room archive = new Room("Archive", "An archive whose shelves hold dust-covered chronicles.", false);
 
 		entrance.Connect(EAST, gallery);
@@ -142,7 +146,7 @@ public class Program
 				if (!safeRetreat && !safeLampReactivation)
 				{
 					Console.WriteLine(selected.DescribeInterruptedAttempt());
-					Console.WriteLine("A Grue devours you. You have been defeated.");
+					Console.WriteLine("A Grue devours you. You have been defeated. And just like her, you fall to Samsara.");
 					player.Defeat();
 					interrupted = true;
 				}
